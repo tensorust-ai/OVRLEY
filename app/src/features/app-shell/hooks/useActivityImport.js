@@ -3,6 +3,7 @@
  */
 
 import { useCallback } from 'react'
+import { misbKlvEnabled } from '@/api/backend'
 import { useActivityStore } from '@/hooks/useAppStoreSelectors'
 import { importActivityPath, parseActivityPath } from '@/lib/import-activity'
 import { openSinglePath } from '@/lib/file-dialog'
@@ -48,8 +49,10 @@ export default function useActivityImport() {
 
   const handleActivityFileOpen = useCallback(async () => {
     try {
+      const extensions = ['gpx', 'fit', 'tcx', 'srt', 'igc', 'csv', 'vbo', 'uddf', 'ssrf', 'xml']
+      if (await misbKlvEnabled()) extensions.push('ts', 'm2ts')
       const selectedPath = await openSinglePath(
-        [{ name: 'Activity', extensions: ['gpx', 'fit', 'tcx', 'srt', 'igc', 'csv', 'vbo', 'uddf', 'ssrf', 'xml'] }],
+        [{ name: 'Activity', extensions }],
         {
           lastDirectoryKey: 'last-activity-import-dir',
         },
