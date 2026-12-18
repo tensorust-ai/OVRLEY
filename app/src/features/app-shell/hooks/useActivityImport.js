@@ -51,12 +51,9 @@ export default function useActivityImport() {
     try {
       const extensions = ['gpx', 'fit', 'tcx', 'srt', 'igc', 'csv', 'vbo', 'uddf', 'ssrf', 'xml']
       if (await misbKlvEnabled()) extensions.push('ts', 'm2ts')
-      const selectedPath = await openSinglePath(
-        [{ name: 'Activity', extensions }],
-        {
-          lastDirectoryKey: 'last-activity-import-dir',
-        },
-      )
+      const selectedPath = await openSinglePath([{ name: 'Activity', extensions }], {
+        lastDirectoryKey: 'last-activity-import-dir',
+      })
       if (typeof selectedPath === 'string') await importSelection(selectedPath)
     } catch (error) {
       console.error('Activity selection failed:', error)

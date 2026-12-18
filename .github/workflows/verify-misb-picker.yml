@@ -23,5 +23,6 @@ jobs:
       - run: cargo metadata --no-deps --format-version 1 --manifest-path src-tauri/Cargo.toml --features misb-klv > /dev/null
       - run: pnpm exec vp lint src/api/backend.js src/lib/import-activity.js src/features/app-shell/hooks/useActivityImport.js src/tests/features/app-shell/useActivityImport.test.jsx src/tests/lib/import-activity-boundary.test.js
         working-directory: app
-      - run: pnpm exec vp fmt src/api/backend.js src/lib/import-activity.js src/features/app-shell/hooks/useActivityImport.js src/tests/features/app-shell/useActivityImport.test.jsx src/tests/lib/import-activity-boundary.test.js --check
+      - run: pnpm exec vp fmt src/api/backend.js src/lib/import-activity.js src/features/app-shell/hooks/useActivityImport.js src/tests/features/app-shell/useActivityImport.test.jsx src/tests/lib/import-activity-boundary.test.js --write
         working-directory: app
+      - run: git diff --exit-code -- app/src
