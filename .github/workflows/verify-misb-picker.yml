@@ -1,0 +1,26 @@
+name: Verify MISB import
+on:
+  push:
+    branches: [verify/klv-picker]
+permissions:
+  contents: read
+jobs:
+  picker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install -g pnpm@10.25.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec vp test run src/tests/lib/import-activity-boundary.test.js src/tests/features/app-shell/useActivityImport.test.jsx
+        working-directory: app
+      - run: cargo metadata --no-deps --format-version 1 --manifest-path src-tauri/Cargo.toml --features misb-klv > /dev/null
+      - run: pnpm exec vp lint src/api/backend.js src/lib/import-activity.js src/features/app-shell/hooks/useActivityImport.js src/tests/features/app-shell/useActivityImport.test.jsx src/tests/lib/import-activity-boundary.test.js
+        working-directory: app
+      - run: pnpm exec vp fmt src/api/backend.js src/lib/import-activity.js src/features/app-shell/hooks/useActivityImport.js src/tests/features/app-shell/useActivityImport.test.jsx src/tests/lib/import-activity-boundary.test.js --check
+        working-directory: app
