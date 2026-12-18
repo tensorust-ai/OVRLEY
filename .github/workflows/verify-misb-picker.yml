@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: npm install -g pnpm@10.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec vp test run src/tests/lib/import-activity-boundary.test.js src/tests/features/app-shell/useActivityImport.test.jsx
